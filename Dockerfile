@@ -5,6 +5,7 @@ RUN apt-get update && apt-get install -y \
     x11-utils \
     gcc \
     build-essential \
+    tinyproxy \
     dbus-x11 \
     fluxbox \
     wget \
@@ -27,6 +28,7 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /app
 
 COPY requirements.txt .
+COPY tinyproxy.conf .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
@@ -37,6 +39,7 @@ RUN playwright install chromium
 COPY . .
 
 CMD bash -c '\
+tinyproxy -c -d /app/tinyproxy.conf \
 Xvfb :99 -screen 0 1920x1080x24 & \
 sleep 5 && \
 export DISPLAY=:99 && \
