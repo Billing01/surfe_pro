@@ -17,7 +17,7 @@ from playwright.sync_api import (
 # CONFIGURATION
 # ============================================================
 
-EMAIL = "redja1914@gmail.com"
+EMAIL = "cry.on.1914@gmail.com"
 PASSWORD = "Decent@5013"
 TOTP_SECRET = "SSA2DJNJHIP6K6A5"
 
